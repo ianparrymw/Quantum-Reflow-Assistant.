@@ -37,7 +37,7 @@ jobs:
         run: |
           unzip -q QuantumReflowAssistant_Starter_v0.5.zip -d source
 
-               - name: Align Java and Kotlin versions
+      - name: Align Java and Kotlin versions
         run: |
           python3 - <<'PY'
           from pathlib import Path
