@@ -1,12 +1,14 @@
-
 name: Build Quantum Android App
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'QuantumReflowAssistant_Starter_v0.5.zip'
+      - 'QuantumReflowAssistant_Starter_v0.6.zip'
       - '.github/workflows/android.yml'
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -34,17 +36,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Unpack app project
-        run: |
-          unzip -q QuantumReflowAssistant_Starter_v0.5.zip -d source
-
-      - name: Align Java and Kotlin versions
-        run: |
-          sed -i 's|    buildFeatures { compose = true }|    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }\\n    kotlinOptions { jvmTarget = "17" }\\n    buildFeatures { compose = true }|' source/QuantumReflowAssistant/app/build.gradle.kts
- 
+        run: unzip -q QuantumReflowAssistant_Starter_v0.6.zip -d source
 
       - name: Build debug APK
         working-directory: source/QuantumReflowAssistant
-        run: gradle assembleDebug
+        run: gradle --no-daemon assembleDebug
 
       - name: Save APK
         uses: actions/upload-artifact@v4
