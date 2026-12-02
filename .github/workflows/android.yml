@@ -37,6 +37,26 @@ jobs:
         run: |
           unzip -q QuantumReflowAssistant_Starter_v0.5.zip -d source
 
+               - name: Align Java and Kotlin versions
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("source/QuantumReflowAssistant/app/build.gradle.kts")
+          s = p.read_text()
+          s = s.replace(
+              '    buildFeatures { compose = true }',
+              '''    compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+              buildFeatures { compose = true }'''
+          )
+          p.write_text(s)
+          PY 
+
       - name: Build debug APK
         working-directory: source/QuantumReflowAssistant
         run: gradle assembleDebug
