@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'QuantumReflowAssistant_Starter_v0.7.zip'
+      - 'QuantumReflowAssistant_v0.7_scroll_fixed_source.zip'
       - '.github/workflows/android.yml'
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Unpack app project
-        run: unzip -q QuantumReflowAssistant_Starter_v0.7.zip -d source
+        run: unzip -q QuantumReflowAssistant_v0.7_scroll_fixed_source.zip -d source
 
       - name: Build debug APK
         working-directory: source/QuantumReflowAssistant
