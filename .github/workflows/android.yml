@@ -36,7 +36,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Unpack app project
-      - run: unzip -q QuantumReflowAssistant_v0.8_F42AB_expanded_source.zip -d source
+        run: unzip -q QuantumReflowAssistant_v0.8_F42AB_expanded_source.zip -d source
 
       - name: Build debug APK
         working-directory: source/QuantumReflowAssistant
