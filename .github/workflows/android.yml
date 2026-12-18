@@ -38,6 +38,31 @@ jobs:
       - name: Unpack app project
         run: unzip -q QuantumReflowAssistant_v0.11_foreground_capture_fix_source.zip -d source
 
+      - name: Apply Samsung launcher capture fix
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          service = Path("source/QuantumReflowAssistant/app/src/main/java/uk/co/quantum/reflowassistant/ReflowAccessibilityService.kt")
+          text = service.read_text()
+          marker = '        return packageName == "com.android.systemui" ||\n'
+          addition = '''        return packageName == "com.android.systemui" ||
+            // Samsung Home and Recents must not overwrite the last real app screen.
+            packageName == "com.sec.android.app.launcher" ||
+            packageName == "com.samsung.android.app.launcher" ||
+'''
+          if "com.sec.android.app.launcher" not in text:
+              if marker not in text:
+                  raise SystemExit("Could not find launcher filter insertion point")
+              text = text.replace(marker, addition, 1)
+          service.write_text(text)
+
+          gradle = Path("source/QuantumReflowAssistant/app/build.gradle.kts")
+          build = gradle.read_text()
+          build = build.replace("versionCode = 2", "versionCode = 3")
+          build = build.replace('versionName = "0.9-accessibility-test"', 'versionName = "0.12-samsung-recents-fix"')
+          gradle.write_text(build)
+          PY
+
       - name: Build debug APK
         working-directory: source/QuantumReflowAssistant
         run: gradle --no-daemon assembleDebug
